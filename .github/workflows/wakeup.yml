@@ -16,20 +16,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Connect repository to Cloudtype
-        id: connect
-        continue-on-error: true
-        uses: cloudtype-github-actions/connect@v1
-        with:
-          token: ${{ secrets.CLOUDTYPE_TOKEN }}
-          ghtoken: ${{ secrets.GHP_TOKEN }}
-
-      - name: Retry connect repository to Cloudtype
-        if: steps.connect.outcome == 'failure'
-        uses: cloudtype-github-actions/connect@v1
-        with:
-          token: ${{ secrets.CLOUDTYPE_TOKEN }}
-          ghtoken: ${{ secrets.GHP_TOKEN }}
+      # 저장소가 Public이고 HTTPS URL로 받아오므로 디플로이 키 연결(connect) 단계는 필요 없음.
+      # (GitHub가 Cloudtype의 2048bit RSA 디플로이 키 등록을 거부해 connect가 실패함)
 
       - name: Deploy to Cloudtype with Full Config
         uses: cloudtype-github-actions/deploy@v1
