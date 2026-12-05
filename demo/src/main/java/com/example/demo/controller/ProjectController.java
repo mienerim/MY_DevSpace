@@ -88,6 +88,7 @@ public class ProjectController {
                 String encodedName = URLEncoder.encode(fileName, StandardCharsets.UTF_8);
                 URI uri = URI.create(supabaseUrl + "/storage/v1/object/" + supabaseBucket + "/" + encodedName);
                 HttpRequest req = HttpRequest.newBuilder(uri)
+                        .header("apikey", supabaseKey)
                         .header("Authorization", "Bearer " + supabaseKey)
                         .header("x-upsert", "true")
                         .header("Content-Type", file.getContentType() == null ? "application/octet-stream" : file.getContentType())
